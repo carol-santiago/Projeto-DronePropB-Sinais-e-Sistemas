@@ -1,6 +1,6 @@
 # Análise de vibração de drones com hélices saudáveis e defeituosas
 
-Código da análise dos sinais e da extração de características do projeto de CIN0020 Sinais e Sistemas (Grupo 11: Carolina Santiago de Medeiros, Karolyne Bezerra Rocha e Milla Rwana de Araújo Silva). O relatório parcial está em [`../relatorio.pdf`](../relatorio.pdf).
+Código da análise dos sinais, da extração de características e da classificação do projeto de CIN0020 Sinais e Sistemas (Grupo 11: Carolina Santiago de Medeiros, Karolyne Bezerra Rocha e Milla Rwana de Araújo Silva). O relatório final está em [`../relatorio.pdf`](../relatorio.pdf).
 
 ## Conteúdo da pasta
 
@@ -8,12 +8,12 @@ Código da análise dos sinais e da extração de características do projeto de
 main.ipynb                     notebook com todo o pipeline e os textos explicativos
 caracteristicas_janelas.csv    tabela de características, uma linha por janela de 1 s
 output/
-  figuras/                     as sete figuras usadas no relatório
-  tabelas/                     tabelas auxiliares (registros, resumos, separação d, correlações, rotação)
+  figuras/                     as oito figuras usadas no relatório
+  tabelas/                     tabelas auxiliares (registros, resumos, separação d, correlações, rotação, métricas dos modelos)
 README.md                      este arquivo
 ```
 
-O `main.ipynb` vai da leitura dos registros até a extração e a análise das características: seleção e verificação dos dados, janelamento, análise no tempo, FFT e características espectrais, resolução espectral, aliasing, comparação entre domínios e investigação adicional. O notebook já está salvo com as saídas da última execução, e a tabela `caracteristicas_janelas.csv` e todo o conteúdo de `output/` são gerados por ele.
+O `main.ipynb` vai da leitura dos registros até a extração e a análise das características: seleção e verificação dos dados, janelamento, análise no tempo, FFT e características espectrais, resolução espectral, aliasing, comparação entre domínios, investigação adicional e classificação saudável ou defeito com Random Forest, em três modelos (características temporais, espectrais e combinadas) avaliados por validação cruzada por registro. O notebook já está salvo com as saídas da última execução, e a tabela `caracteristicas_janelas.csv` e todo o conteúdo de `output/` são gerados por ele.
 
 A tabela de características tem uma linha por janela de 1 s (2.160 janelas), com o identificador do registro de origem (`id`), o índice e o instante inicial da janela, a classe (`saudável` ou `defeito`), o tipo de falha, a severidade, a velocidade e as 15 características (7 temporais e 8 espectrais).
 
@@ -31,8 +31,8 @@ Arquivos usados na análise: a configuração C1 nas velocidades SP1 a SP3, com 
 Com Python 3.10 ou mais recente, instale as dependências e abra o notebook a partir desta pasta:
 
 ```
-python -m pip install numpy pandas matplotlib scipy notebook
+python -m pip install numpy pandas matplotlib scipy scikit-learn notebook
 jupyter notebook main.ipynb
 ```
 
-No Jupyter, execute todas as células (*Run All*). A execução completa leva cerca de um minuto e gera `caracteristicas_janelas.csv` e as pastas `output/figuras/` e `output/tabelas/`. O notebook foi testado com Python 3.11, numpy 1.24, pandas 1.5, matplotlib 3.7 e scipy 1.10.
+No Jupyter, execute todas as células (*Run All*). A execução completa leva cerca de um minuto e gera `caracteristicas_janelas.csv` e as pastas `output/figuras/` e `output/tabelas/`. O notebook foi testado com Python 3.11, numpy 1.24, pandas 1.5, matplotlib 3.7, scipy 1.10 e scikit-learn 1.2. Os modelos usam semente fixa, então os resultados se repetem a cada execução. Com versões mais novas (testado com scikit-learn 1.7, numpy 2.2 e pandas 2.3), as métricas mudam no máximo em uma janela, sem alterar nenhum valor arredondado.
