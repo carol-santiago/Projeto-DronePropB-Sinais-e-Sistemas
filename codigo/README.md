@@ -1,6 +1,6 @@
 # Análise de vibração de drones com hélices saudáveis e defeituosas
 
-Código da análise dos sinais, da extração de características e da classificação do projeto de CIN0020 Sinais e Sistemas (Grupo 11: Carolina Santiago de Medeiros, Karolyne Bezerra Rocha e Milla Rwana de Araújo Silva). O relatório final está em [`../relatorio.pdf`](../relatorio.pdf).
+Código da análise dos sinais, da extração de características e da classificação do projeto de CIN0020 Sinais e Sistemas (Grupo 11: Carolina Santiago de Medeiros, Karolyne Bezerra Rocha e Milla Rwana de Araújo Silva). Os relatórios estão na raiz do repositório: [`../relatorio_entrega1.pdf`](../relatorio_entrega1.pdf), com a caracterização dos sinais no tempo e na frequência, e [`../relatorio_entrega2.pdf`](../relatorio_entrega2.pdf), com a classificação e as conclusões do projeto.
 
 ## Conteúdo da pasta
 
